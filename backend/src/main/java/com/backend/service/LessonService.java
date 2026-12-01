@@ -29,7 +29,7 @@ public class LessonService {
     }
 
     @Transactional
-    public Lesson registerLesson(String lessonName, String professorName, Double amountMonthly) {
+    public Lesson registerLesson(String lessonName, String professorName, Double amountMonthly, String color) {
         List<Lesson> listLessons = validateLessonName(lessonName, professorName);
 
         if (!listLessons.isEmpty()) {
@@ -40,6 +40,9 @@ public class LessonService {
         lesson.setLessonName(lessonName);
         lesson.setProfessorName(professorName);
         lesson.setAmount_monthly(amountMonthly);
+        lesson.setColor(color != null && !color.isBlank()
+                ? color.toUpperCase()
+                : Lesson.DEFAULT_COLOR);
 
         return lessonRepository.save(lesson);
     }
@@ -56,11 +59,15 @@ public class LessonService {
         oldLesson.setLessonName(dto.lessonName());
         oldLesson.setProfessorName(dto.professorName());
         oldLesson.setAmount_monthly(dto.amountMonthly());
+
+        // Only change the color if the client explicitly sends one
+        if (dto.color() != null && !dto.color().isBlank()) {
+            oldLesson.setColor(dto.color().toUpperCase());
+        }
     }
 
     public List<Lesson> validateLessonName(String lessonName, String professorName) {
         return lessonRepository.findByLessonNameAndProfessorName(lessonName, professorName);
     }
-
 
 }

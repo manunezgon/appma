@@ -50,6 +50,9 @@ export const themes = {
 
 export const colors = themes.dark;
 
+// Color assigned to a lesson when the admin doesn't pick one (matches the backend default)
+export const DEFAULT_LESSON_COLOR = "#555555";
+
 export const spacing = {
   xs: 4,
   sm: 8,

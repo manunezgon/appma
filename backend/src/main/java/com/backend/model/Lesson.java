@@ -13,6 +13,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Lesson {
+    public static final String DEFAULT_COLOR = "#555555";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -25,6 +27,15 @@ public class Lesson {
 
     @Column(nullable = false)
     private Double amount_monthly;
+
+    // Identifying color in hex format (#RRGGBB). Rows created before this column existed
+    // are null in the DB, so the getter below falls back to the default.
+    @Column(length = 7)
+    private String color;
+
+    public String getColor() {
+        return (color == null || color.isBlank()) ? DEFAULT_COLOR : color;
+    }
 
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ScheduleTemplate> scheduleTemplates;

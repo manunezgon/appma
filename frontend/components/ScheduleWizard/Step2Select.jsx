@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "../../hooks/useTranslation";
 import { createScheduleStyles } from "../../Styles/ScheduleStyles.jsx";
 import { useTheme } from "../../context/ThemeContext";
+import { DEFAULT_LESSON_COLOR } from "../../Styles/theme";
 import SelectableList from "./SelectableList.jsx";
 
 export default function Step2Select({
@@ -23,6 +24,7 @@ export default function Step2Select({
   setNewLessonName,
   setNewProfessorName,
   setNewAmountMonthly,
+  setNewLessonColor,
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -159,6 +161,7 @@ export default function Step2Select({
               setNewLessonName(lesson.lessonName);
               setNewProfessorName(lesson.professorName);
               setNewAmountMonthly(String(lesson.amountMonthly));
+              setNewLessonColor(lesson.color ?? DEFAULT_LESSON_COLOR);
 
               setStep(3);
             }}

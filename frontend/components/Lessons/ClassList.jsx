@@ -61,25 +61,29 @@ export default function ClassList({
     ),
     [confirmDelete, onEnroll, onTakeAttendance, userRole],
   );
+  const classesWithSource = classes.map((item) => ({
+    ...item,
+    source: item.day_of_week !== undefined ? "schedule" : "schedule_exception",
+  }));
 
   return (
     <View style={styles.classContainer}>
-      <FlatList
-        data={classes}
-        renderItem={renderItem}
-        keyExtractor={(item) => String(item.id)}
-        removeClippedSubviews
-        initialNumToRender={8}
-        windowSize={7}
-        ListEmptyComponent={
-          <Text style={styles.noClasses}>
-            {t("sessions.noClassesScheduled")}
-          </Text>
-        }
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      />
+    <FlatList
+      data={classesWithSource}
+      renderItem={renderItem}
+      keyExtractor={(item) => `${item.source}-${item.id}`}
+      removeClippedSubviews
+      initialNumToRender={8}
+      windowSize={7}
+      ListEmptyComponent={
+        <Text style={styles.noClasses}>
+          {t("sessions.noClassesScheduled")}
+        </Text>
+      }
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    />
 
       <Modal visible={confirmVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>

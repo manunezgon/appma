@@ -30,7 +30,14 @@ const ClassItem = ({
     <View style={styles.classCard}>
       <View style={styles.rowBetween}>
         <View style={styles.leftContainer}>
-          <Text style={styles.className}>{item.lessonName}</Text>
+          <Text
+            style={[
+              styles.className,
+              item.lessonColor ? { color: item.lessonColor } : null,
+            ]}
+          >
+            {item.lessonName}
+          </Text>
           <Text style={styles.professorName}>{item.professorName}</Text>
         </View>
 
@@ -112,6 +119,7 @@ const ClassItem = ({
 function areEqual(prev, next) {
   return (
     prev.item.id === next.item.id &&
+    prev.item.lessonColor === next.item.lessonColor &&
     prev.item.isEnrolled === next.item.isEnrolled &&
     prev.item.isPast === next.item.isPast &&
     prev.item.students?.length === next.item.students?.length &&

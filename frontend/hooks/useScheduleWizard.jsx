@@ -3,6 +3,7 @@ import { Alert } from "react-native";
 import { useLessons } from "../context/LessonsContext";
 import { useSchedules } from "../context/SchedulesContext";
 import { useTranslation } from "../hooks/useTranslation";
+import { DEFAULT_LESSON_COLOR } from "../Styles/theme";
 
 export function useScheduleWizard(onClose) {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ export function useScheduleWizard(onClose) {
   const [newLessonName, setNewLessonName] = useState("");
   const [newProfessorName, setNewProfessorName] = useState("");
   const [newAmountMonthly, setNewAmountMonthly] = useState("");
+  const [newLessonColor, setNewLessonColor] = useState(DEFAULT_LESSON_COLOR);
 
   const resetState = () => {
     setStep(1);
@@ -43,6 +45,7 @@ export function useScheduleWizard(onClose) {
     setNewLessonName("");
     setNewProfessorName("");
     setNewAmountMonthly("");
+    setNewLessonColor(DEFAULT_LESSON_COLOR);
   };
 
   const handleClose = () => {
@@ -78,6 +81,7 @@ export function useScheduleWizard(onClose) {
           lessonName: newLessonName,
           professorName: newProfessorName,
           amountMonthly: amount,
+          color: newLessonColor,
         });
 
         lessonId = lesson.id;
@@ -147,6 +151,7 @@ export function useScheduleWizard(onClose) {
         lessonName: newLessonName,
         professorName: newProfessorName,
         amountMonthly: amount,
+        color: newLessonColor,
       });
 
       Alert.alert(t("scheduleManagement.lessonUpdated"));
@@ -187,6 +192,7 @@ export function useScheduleWizard(onClose) {
           lessonName: newLessonName,
           professorName: newProfessorName,
           amountMonthly: parseFloat(newAmountMonthly),
+          color: newLessonColor,
         }
       : lessons.find((l) => l.id === selectedLessonId);
 
@@ -202,6 +208,7 @@ export function useScheduleWizard(onClose) {
     newLessonName,
     newProfessorName,
     newAmountMonthly,
+    newLessonColor,
 
     setStep,
     setMode,
@@ -214,6 +221,7 @@ export function useScheduleWizard(onClose) {
     setNewLessonName,
     setNewProfessorName,
     setNewAmountMonthly,
+    setNewLessonColor,
 
     handleClose,
     handleSaveSchedule,
