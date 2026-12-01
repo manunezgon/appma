@@ -3,6 +3,7 @@ import { useTranslation } from "../../hooks/useTranslation";
 import { createScheduleStyles } from "../../Styles/ScheduleStyles.jsx";
 import { useTheme } from "../../context/ThemeContext";
 import LessonSummary from "./LessonSummary.jsx";
+import ColorPicker from "./ColorPicker.jsx";
 import SelectableList from "./SelectableList.jsx";
 import TextInputField from "./TextInputField.jsx";
 
@@ -19,9 +20,11 @@ export default function Step3Lesson({
   newLessonName,
   newProfessorName,
   newAmountMonthly,
+  newLessonColor,
   setNewLessonName,
   setNewProfessorName,
   setNewAmountMonthly,
+  setNewLessonColor,
   setSelectedLessonId,
   setStep,
   handleUpdateLesson,
@@ -78,6 +81,10 @@ export default function Step3Lesson({
           keyboardType="numeric"
           style={style.inputField}
         />
+
+        <Text style={style.subtitle2}>{t("scheduleManagement.color")}</Text>
+        <ColorPicker value={newLessonColor} onChange={setNewLessonColor} />
+
         <View style={style.midButtons}>
           <TouchableOpacity
             style={[style.button, style.saveButton]}
@@ -140,6 +147,9 @@ export default function Step3Lesson({
             keyboardType="numeric"
             style={style.inputField}
           />
+
+          <Text style={style.subtitle2}>{t("scheduleManagement.color")}</Text>
+          <ColorPicker value={newLessonColor} onChange={setNewLessonColor} />
         </>
       )}
 

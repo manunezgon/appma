@@ -25,7 +25,8 @@ public class LessonController {
                 lesson.getId(),
                 lesson.getLessonName(),
                 lesson.getProfessorName(),
-                lesson.getAmount_monthly()
+                lesson.getAmount_monthly(),
+                lesson.getColor()
         );
     }
 
@@ -34,7 +35,7 @@ public class LessonController {
     public ResponseEntity<LessonResponseDTO> registerLesson(
             @Valid @RequestBody LessonRequestDTO dto) {
 
-        Lesson lesson = lessonService.registerLesson(dto.lessonName(), dto.professorName(), dto.amountMonthly());
+        Lesson lesson = lessonService.registerLesson(dto.lessonName(), dto.professorName(), dto.amountMonthly(), dto.color());
         return ResponseEntity.ok(toDTO(lesson));
     }
 

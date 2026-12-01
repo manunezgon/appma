@@ -4,5 +4,6 @@ public record LessonResponseDTO(
         Long id,
         String lessonName,
         String professorName,
-        Double amountMonthly
+        Double amountMonthly,
+        String color
 ) {}

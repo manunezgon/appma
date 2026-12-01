@@ -129,6 +129,8 @@ scheduleManagement: {
   editLesson: "Editar clase",
   name: "Nombre",
   instructor: "Profesor",
+  color: "Color",
+  defaultColor: "Por defecto",
   saveChanges: "Guardar cambios",
   deleteLesson: "Eliminar clase",
   newLessonName: "Nombre de la nueva clase",

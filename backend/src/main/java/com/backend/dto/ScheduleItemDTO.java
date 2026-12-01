@@ -13,6 +13,7 @@ public record ScheduleItemDTO(
         @Nullable Long lessonId,
         @Nullable String lessonName,
         @Nullable String professorName,
+        @Nullable String lessonColor,
         @NotNull LocalTime startTime,
         @NotNull LocalTime endTime,
         @NotNull boolean cancelled,
@@ -25,6 +26,7 @@ public record ScheduleItemDTO(
                 t.getLesson().getId(),
                 t.getLesson().getLessonName(),
                 t.getLesson().getProfessorName(),
+                t.getLesson().getColor(),
                 t.getStartTime(),
                 t.getEndTime(),
                 false,
@@ -37,11 +39,13 @@ public record ScheduleItemDTO(
         Long lessonId = e.getLesson() != null ? e.getLesson().getId() : null;
         String lessonName = e.getLesson() != null ? e.getLesson().getLessonName() : e.getDescription();
         String professorName = e.getLesson() != null ? e.getLesson().getProfessorName() : "";
+        String lessonColor = e.getLesson() != null ? e.getLesson().getColor() : null;
         return new ScheduleItemDTO(
                 e.getId(),
                 lessonId,
                 lessonName,
                 professorName,
+                lessonColor,
                 e.getStartTime(),
                 e.getEndTime(),
                 e.getCancelled(),

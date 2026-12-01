@@ -95,6 +95,8 @@ export default function useHomeData(selectedDay) {
 
           professorName: item.professorName ?? "",
 
+          lessonColor: item.lessonColor ?? null,
+
           time: `${start} - ${end}`,
 
           startMinutes,
