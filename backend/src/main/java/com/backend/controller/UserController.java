@@ -13,6 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -89,6 +90,14 @@ public class UserController {
                                                           @RequestParam User.Role newRole) {
         User updatedUser = userService.updateUserRole(id, newRole);
         return ResponseEntity.ok(toDTO(updatedUser));
+    }
+
+    @DeleteMapping("/me")
+    public ResponseEntity<Void> deleteCurrentUser(Authentication authentication) {
+        // The account to delete always comes from the JWT, never from the client
+        User user = userService.getUserByEmail(authentication.getName());
+        userService.deleteUser(user.getId());
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")

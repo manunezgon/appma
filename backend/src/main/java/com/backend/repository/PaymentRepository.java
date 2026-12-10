@@ -13,6 +13,8 @@ import java.util.Optional;
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
     List<Payment> findByUser(User user);
 
+    void deleteByUser(User user);
+
     List<Payment> findByMonthPaid(YearMonth month);
 
     boolean existsByUserAndMonthPaid(User user, YearMonth month);

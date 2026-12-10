@@ -139,6 +139,13 @@ export const createProfileStyles = (colors) => {
       backgroundColor: colors.surfaceMuted,
     },
 
+    deleteAccountButton: {
+      marginTop: spacing.lg,
+      padding: spacing.md,
+      borderRadius: radii.md,
+      backgroundColor: colors.danger,
+    },
+
     modalOverlay: {
       ...layout.modalOverlay,
     },

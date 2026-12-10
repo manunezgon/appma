@@ -31,6 +31,12 @@ export const updatePasswordRequest = (userId, passwordData, token) =>
     body: JSON.stringify(passwordData),
   });
 
+export const deleteAccountRequest = (token) =>
+  apiRequest("/users/me", {
+    method: "DELETE",
+    token,
+  });
+
 export const uploadProfileImageRequest = (userId, file, token) => {
   const formData = new FormData();
   const imageFile = file.file ?? new File(file.uri);

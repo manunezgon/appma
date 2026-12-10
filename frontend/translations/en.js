@@ -59,6 +59,10 @@ export default {
   chooseLanguage: "Choose Language",
   save: "Save",
   cancel: "Cancel",
+  deleteAccount: "Delete account",
+  deleteAccountConfirm:
+    "This action is permanent. Your account, enrollments and payment history will be deleted. Are you sure you want to continue?",
+  deleteAccountError: "The account could not be deleted",
 },
 
 ranking: {
