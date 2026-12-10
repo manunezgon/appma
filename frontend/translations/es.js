@@ -58,6 +58,10 @@ export default {
   chooseLanguage: "Elegir idioma",
   save: "Guardar",
   cancel: "Cancelar",
+  deleteAccount: "Eliminar cuenta",
+  deleteAccountConfirm:
+    "Esta acción es permanente. Se eliminarán tu cuenta, tus inscripciones y tu historial de pagos. ¿Seguro que quieres continuar?",
+  deleteAccountError: "No se ha podido eliminar la cuenta",
 },
 
 ranking: {

@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Modal, Text, TouchableOpacity, View } from "react-native";
+import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { createProfileStyles } from "../../Styles/ProfileStyles.jsx";
 import { useLanguage } from "../../context/LanguageContext";
 import { useTheme } from "../../context/ThemeContext";
+import { useUser } from "../../context/UserContext";
 import { useTranslation } from "../../hooks/useTranslation";
+import { deleteAccountRequest } from "../../services/usersApi";
 
 export default function SettingsModal({ visible, onClose }) {
   const [activeTab, setActiveTab] = useState("theme");
@@ -14,6 +17,38 @@ export default function SettingsModal({ visible, onClose }) {
   const { theme, setTheme, colors } = useTheme();
   const [selectedTheme, setSelectedTheme] = useState(theme);
   const styles = createProfileStyles(colors);
+  const { token, logout } = useUser();
+  const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
+
+  const deleteAccount = async () => {
+    setDeleting(true);
+    try {
+      await deleteAccountRequest(token);
+      onClose();
+      await logout();
+      router.replace("/login");
+    } catch (error) {
+      console.error(error);
+      Alert.alert(t("settings.deleteAccountError"));
+      setDeleting(false);
+    }
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      t("settings.deleteAccount"),
+      t("settings.deleteAccountConfirm"),
+      [
+        { text: t("settings.cancel"), style: "cancel" },
+        {
+          text: t("settings.deleteAccount"),
+          style: "destructive",
+          onPress: deleteAccount,
+        },
+      ],
+    );
+  };
 
   return (
     <Modal
@@ -196,6 +231,16 @@ export default function SettingsModal({ visible, onClose }) {
               <Text style={styles.buttonText}>{t("settings.cancel")}</Text>
             </TouchableOpacity>
           </View>
+
+          <TouchableOpacity
+            onPress={handleDeleteAccount}
+            disabled={deleting}
+            style={[styles.deleteAccountButton, deleting && { opacity: 0.6 }]}
+          >
+            <Text style={styles.primaryButtonText}>
+              {t("settings.deleteAccount")}
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
     </Modal>

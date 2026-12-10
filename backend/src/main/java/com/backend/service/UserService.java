@@ -6,6 +6,7 @@ import com.backend.exception.EmailNotRegisteredException;
 import com.backend.exception.InvalidCredentialsException;
 import com.backend.exception.UserNotFoundException;
 import com.backend.model.User;
+import com.backend.repository.PaymentRepository;
 import com.backend.repository.UserRepository;
 import com.backend.security.JwtUtil;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,7 @@ public class UserService {
 
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
+    private final PaymentRepository paymentRepository;
     private final JwtUtil jwtUtil;
 
     private String normalizeEmail(String email) {
@@ -47,12 +49,16 @@ public class UserService {
     }
 
     // --- Write operations ---
+    // Deletes the user together with their data: enrollments are removed by the
+    // cascade on User.enrollments, payments have to be removed explicitly
+    // (Payment.user is a non-null FK and User has no relation to payments).
     @Transactional
     public void deleteUser(Long id) {
-        if (!userRepository.existsById(id)) {
-            throw new UserNotFoundException(id);
-        }
-        userRepository.deleteById(id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
+
+        paymentRepository.deleteByUser(user);
+        userRepository.delete(user);
     }
 
     @Transactional

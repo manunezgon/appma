@@ -13,7 +13,7 @@
     "ios": {
       "bundleIdentifier": "com.jabega.laforjaapp",
       "buildNumber": "1",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
